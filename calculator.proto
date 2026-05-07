@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+service Calculator {
+    rpc Add (AddRequest) returns (AddResponse);
+    rpc Subtract (SubtractRequest) returns (SubtractResponse);
+    rpc Multiply (MultiplyRequest) returns (MultiplyResponse);
+    rpc Divide (DivideRequest) returns (DivideResponse);
+    rpc Power (PowerRequest) returns (PowerResponse);
+    rpc Factorial (FactorialRequest) returns (FactorialResponse);
+    rpc Fibonacci (FibonacciRequest) returns (stream FibonacciResponse);
+    rpc SumStream (stream SumRequest) returns (SumResponse);
+    rpc Chat (stream ChatMessage) returns (stream ChatMessage);
+    rpc HealthCheck (Empty) returns (HealthResponse);
+}
+
+message AddRequest { int32 a = 1; int32 b = 2; }
+message AddResponse { int32 result = 1; }
+
+message SubtractRequest { int32 a = 1; int32 b = 2; }
+message SubtractResponse { int32 result = 1; }
+
+message MultiplyRequest { int32 a = 1; int32 b = 2; }
+message MultiplyResponse { int32 result = 1; }
+
+message DivideRequest { int32 a = 1; int32 b = 2; }
+message DivideResponse { float result = 1; string error = 2; }
+
+message PowerRequest { int32 base = 1; int32 exponent = 2; }
+message PowerResponse { int32 result = 1; }
+
+message FactorialRequest { int32 n = 1; }
+message FactorialResponse { int64 result = 1; }
+
+message FibonacciRequest { int32 count = 1; }
+message FibonacciResponse { int64 number = 1; }
+
+message SumRequest { int32 value = 1; }
+message SumResponse { int32 total = 1; }
+
+message ChatMessage { string user = 1; string text = 2; int64 timestamp = 3; }
+
+message Empty {}
+message HealthResponse { string status = 1; string version = 2; }
